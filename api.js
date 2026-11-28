@@ -8,6 +8,7 @@ function failure(code, message) {
 const messages = {
   access_denied: '这个邮箱暂时没有使用权限，或登录已过期。',
   invalid_login: '邮箱或密码不正确，请重新输入。',
+  invalid_admin_login: '管理员用户名或密码不正确。',
   invalid_request: '请检查邮箱、验证码和密码。密码至少 8 个字符。',
   already_registered: '这个邮箱已注册，请直接登录或找回密码。',
   email_reserved: '该邮箱的注册正在验证，请稍后重试。',

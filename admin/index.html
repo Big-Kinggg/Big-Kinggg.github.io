@@ -3,73 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://qjnqnchqqbuzjvlkytjl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>邮箱邀请管理 · 研习册</title>
-  <link rel="stylesheet" href="./admin.css">
-  <script type="module" src="./admin.js"></script>
+  <title>管理员登录 · 研习册</title>
+  <link rel="stylesheet" href="../gate.css?v=2">
+  <script type="module" src="./admin.js?v=2"></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="header-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <p>研习册</p>
-      </div>
-      <button id="sign-out" class="header-button" type="button" hidden>退出登录</button>
-    </div>
-  </header>
-  <main>
-    <div class="page-heading">
-      <h1>邮箱邀请管理</h1>
-      <p>邀请生效后，对方可用该邮箱访问研习册。</p>
-    </div>
-    <p id="status" class="status" role="status" hidden></p>
-
-    <section id="sign-in-panel" class="panel login-panel" aria-labelledby="sign-in-heading">
-      <h2 id="sign-in-heading">管理员登录</h2>
-      <form id="sign-in">
-        <label for="username">用户名</label>
-        <input id="username" name="username" autocomplete="username" maxlength="40" required>
-        <label for="password">密码</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="72" required>
+  <main class="layout compact">
+    <section class="access" aria-labelledby="gate-title">
+      <h1 id="gate-title">管理员登录</h1>
+      <p class="muted">研习册</p>
+      <p id="admin-status" class="status" role="status" aria-live="polite" hidden></p>
+      <form id="admin-login">
+        <label>用户名 <input name="username" type="text" autocomplete="username" maxlength="40" required></label>
+        <label>密码 <input name="password" type="password" autocomplete="current-password" required></label>
         <button class="primary" type="submit">登录</button>
       </form>
+      <noscript>请在浏览器中启用 JavaScript 后再登录。</noscript>
     </section>
-
-    <div id="console" hidden>
-      <section class="panel invite-panel" aria-labelledby="invite-heading">
-        <h2 id="invite-heading">添加邀请</h2>
-        <form id="add-invite" class="inline-form">
-          <label for="invite-email">邮箱地址</label>
-          <div class="form-controls">
-            <input id="invite-email" name="email" type="email" autocomplete="off" maxlength="254" required>
-            <button class="primary" type="submit">允许访问</button>
-          </div>
-        </form>
-      </section>
-      <section class="panel" aria-labelledby="list-heading">
-        <div class="list-heading">
-          <h2 id="list-heading">邀请名单</h2>
-          <button id="refresh" type="button">刷新</button>
-        </div>
-        <form id="search" class="inline-form">
-          <label class="visually-hidden" for="query">按邮箱搜索</label>
-          <div class="form-controls">
-            <input id="query" name="query" type="search" autocomplete="off" maxlength="254" placeholder="按邮箱搜索">
-            <button type="submit">搜索</button>
-          </div>
-        </form>
-        <p id="empty" class="empty" hidden></p>
-        <ul id="emails" class="emails" aria-label="邮箱邀请记录"></ul>
-        <nav id="pagination" class="pagination" aria-label="邀请名单分页" hidden>
-          <button id="previous" type="button">上一页</button>
-          <span id="page"></span>
-          <button id="next" type="button">下一页</button>
-        </nav>
-      </section>
-    </div>
   </main>
+  <footer class="site-notice">仅供个人学习使用，不作商业用途。如认为内容侵犯了您的权益，请联系 <a href="mailto:ShalonPigman176438@hotmail.com">ShalonPigman176438@hotmail.com</a>。</footer>
 </body>
 </html>
