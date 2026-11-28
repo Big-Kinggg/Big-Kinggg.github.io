@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>研习册 · 登录</title>
+  <link rel="stylesheet" href="./gate.css?v=1">
+  <script type="module" src="./gate.js?v=1"></script>
+</head>
+<body>
+  <main class="layout">
+    <div class="cover" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none"><path d="M15 10h28a7 7 0 0 1 7 7v38H20a7 7 0 0 1-7-7V14a4 4 0 0 1 4-4m-4 35c1-3 4-5 7-5h30M23 22h16m-16 8h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>研习册</span>
+    </div>
+    <section class="access" aria-labelledby="gate-title">
+      <div class="brand">研习册</div>
+      <h1 id="gate-title">登录</h1>
+      <p id="gate-description" class="muted">请使用已获邀请的邮箱。</p>
+      <p id="gate-status" class="status" role="status" aria-live="polite" hidden></p>
+      <form id="gate-login" data-form="login">
+        <label>邮箱 <input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+        <label>密码 <input name="password" type="password" autocomplete="current-password" required></label>
+        <label class="remember"><input name="remember" type="checkbox"> 在此设备保持登录</label>
+        <button class="primary" type="submit">登录</button>
+      </form>
+      <form id="gate-start" data-form="start" hidden>
+        <label>邮箱 <input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+        <button class="primary" type="submit">发送验证码</button>
+      </form>
+      <form id="gate-verify" data-form="verify" hidden>
+        <label>验证码 <input name="code" type="text" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" autocomplete="one-time-code" required></label>
+        <label>设置密码 <input name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+        <p class="hint">至少 8 个字符。</p>
+        <button class="primary" type="submit" id="verify-button">验证并继续</button>
+        <button class="text-button" type="button" id="resend-code">重新发送验证码</button>
+      </form>
+      <nav aria-label="登录帮助">
+        <button class="text-button" type="button" data-view="register">注册</button>
+        <button class="text-button" type="button" data-view="recovery">找回密码</button>
+        <button class="text-button" type="button" data-view="login" hidden>返回登录</button>
+      </nav>
+      <noscript>请在浏览器中启用 JavaScript 后再登录。</noscript>
+    </section>
+  </main>
+</body>
+</html>
